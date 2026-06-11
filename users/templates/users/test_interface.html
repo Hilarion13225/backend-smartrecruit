@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SmartRecruit - Interface de test</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --panel: rgba(15, 23, 42, 0.78);
+      --panel-2: rgba(30, 41, 59, 0.72);
+      --text: #e5eefc;
+      --muted: #94a3b8;
+      --accent: #22c55e;
+      --accent-2: #38bdf8;
+      --danger: #fb7185;
+      --border: rgba(148, 163, 184, 0.18);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(56, 189, 248, 0.24), transparent 30%),
+        radial-gradient(circle at bottom right, rgba(34, 197, 94, 0.22), transparent 28%),
+        linear-gradient(135deg, #050816, #0f172a 55%, #111827);
+      min-height: 100vh;
+    }
+    .shell {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 32px 20px 48px;
+    }
+    .hero {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 20px;
+      align-items: stretch;
+      margin-bottom: 20px;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      backdrop-filter: blur(18px);
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.28);
+    }
+    .hero-copy, .hero-stats, .section {
+      padding: 24px;
+    }
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(2rem, 5vw, 4rem);
+      line-height: 0.98;
+      letter-spacing: -0.04em;
+    }
+    .lede {
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.6;
+      max-width: 60ch;
+    }
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+    .pill {
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 8px 12px;
+      font-size: 0.9rem;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .stat {
+      padding: 14px;
+      border-radius: 18px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+    }
+    .stat strong {
+      display: block;
+      font-size: 1.35rem;
+      margin-top: 8px;
+    }
+    .layout {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 20px;
+    }
+    .section h2 {
+      margin: 0 0 12px;
+      font-size: 1.1rem;
+    }
+    label {
+      display: block;
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    input, select, textarea, button {
+      width: 100%;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      padding: 12px 14px;
+      font: inherit;
+      background: rgba(15, 23, 42, 0.72);
+      color: var(--text);
+    }
+    textarea { min-height: 108px; resize: vertical; }
+    .field { margin-bottom: 12px; }
+    .row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+    button {
+      cursor: pointer;
+      font-weight: 700;
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+    button:hover { transform: translateY(-1px); }
+    .primary { background: linear-gradient(135deg, var(--accent-2), var(--accent)); border-color: transparent; color: #03111d; }
+    .secondary { background: rgba(255,255,255,0.04); }
+    .danger { background: rgba(251, 113, 133, 0.12); color: #fecdd3; }
+    pre {
+      margin: 0;
+      min-height: 220px;
+      overflow: auto;
+      padding: 16px;
+      border-radius: 18px;
+      background: rgba(2, 6, 23, 0.78);
+      border: 1px solid var(--border);
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .tiny {
+      color: var(--muted);
+      font-size: 0.88rem;
+      line-height: 1.5;
+      margin-top: 8px;
+    }
+    .full {
+      grid-column: 1 / -1;
+    }
+    @media (max-width: 960px) {
+      .hero, .layout { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <div class="hero">
+      <section class="card hero-copy">
+        <h1>SmartRecruit</h1>
+        <p class="lede">Interface de test locale pour valider l’inscription, la connexion, le profil courant et les dashboards via l’API Django existante.</p>
+        <div class="pill-row">
+          <span class="pill">POST /api/users/register/</span>
+          <span class="pill">POST /api/users/login/</span>
+          <span class="pill">GET /api/users/me/</span>
+          <span class="pill">GET /api/users/dashboard/*</span>
+        </div>
+      </section>
+      <aside class="card hero-stats">
+        <div class="stats-grid">
+          <div class="stat">Session <strong id="sessionState">vide</strong></div>
+          <div class="stat">Rôle <strong id="userRole">-</strong></div>
+          <div class="stat">Profil <strong id="profileState">-</strong></div>
+          <div class="stat">Accès <strong id="accessState">-</strong></div>
+        </div>
+        <p class="tiny">Astuce: connecte-toi, puis charge un dashboard pour vérifier la réponse API complète.</p>
+      </aside>
+    </div>
+
+    <div class="layout">
+      <section class="card section">
+        <h2>Créer un compte</h2>
+        <form id="registerForm">
+          <div class="field"><label for="regUsername">Nom d’utilisateur</label><input id="regUsername" name="username" required></div>
+          <div class="field"><label for="regEmail">Email</label><input id="regEmail" name="email" type="email" required></div>
+          <div class="row">
+            <div class="field"><label for="regPassword">Mot de passe</label><input id="regPassword" name="password" type="password" required></div>
+            <div class="field"><label for="regPassword2">Confirmation</label><input id="regPassword2" name="password2" type="password" required></div>
+          </div>
+          <div class="field">
+            <label for="regRole">Rôle</label>
+            <select id="regRole" name="role">
+              <option value="CANDIDAT">Candidat</option>
+              <option value="RECRUTEUR">Recruteur</option>
+            </select>
+          </div>
+          <div class="actions">
+            <button class="primary" type="submit">Créer le compte</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="card section">
+        <h2>Se connecter</h2>
+        <form id="loginForm">
+          <div class="field"><label for="loginUsername">Nom d’utilisateur</label><input id="loginUsername" name="username" required></div>
+          <div class="field"><label for="loginPassword">Mot de passe</label><input id="loginPassword" name="password" type="password" required></div>
+          <div class="actions">
+            <button class="primary" type="submit">Connexion</button>
+            <button class="secondary" type="button" id="loadMeBtn">Charger /me</button>
+            <button class="danger" type="button" id="logoutBtn">Déconnexion</button>
+          </div>
+        </form>
+        <p class="tiny">Le token est stocké uniquement dans le navigateur local pour la démo.</p>
+      </section>
+
+      <section class="card section full">
+        <h2>Tester un dashboard</h2>
+        <div class="row">
+          <div class="field">
+            <label for="dashboardTarget">Dashboard</label>
+            <select id="dashboardTarget">
+              <option value="/api/users/dashboard/candidat/">Candidat</option>
+              <option value="/api/users/dashboard/recruteur/">Recruteur</option>
+              <option value="/api/users/dashboard/admin/">Admin</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="dashboardHint">Action</label>
+            <button class="primary" type="button" id="loadDashboardBtn" style="margin-top: 0;">Charger le dashboard</button>
+          </div>
+        </div>
+        <p class="tiny">Si tu es connecté avec un rôle différent, le serveur peut répondre avec un accès refusé. C’est normal pour valider les permissions.</p>
+      </section>
+
+      <section class="card section full">
+        <h2>Réponse API</h2>
+        <pre id="output">Prêt. Utilise les formulaires pour tester l’API.</pre>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    const output = document.getElementById('output');
+    const accessKey = 'smartrecruit_access';
+    const refreshKey = 'smartrecruit_refresh';
+    const dashboardTarget = document.getElementById('dashboardTarget');
+
+    function setOutput(value) {
+      output.textContent = typeof value === 'string' ? value : JSON.stringify(value, null, 2);
+    }
+
+    function updateSessionUi() {
+      const access = localStorage.getItem(accessKey);
+      const refresh = localStorage.getItem(refreshKey);
+      document.getElementById('sessionState').textContent = access ? 'connectée' : 'vide';
+      document.getElementById('accessState').textContent = access ? 'token présent' : 'aucun token';
+      document.getElementById('profileState').textContent = refresh ? 'prêt' : 'inactif';
+    }
+
+    function saveTokens(data) {
+      if (data.access) localStorage.setItem(accessKey, data.access);
+      if (data.refresh) localStorage.setItem(refreshKey, data.refresh);
+      updateSessionUi();
+    }
+
+    async function apiFetch(url, options = {}) {
+      const headers = options.headers || {};
+      const access = localStorage.getItem(accessKey);
+      if (access) headers.Authorization = `Bearer ${access}`;
+      if (!(options.body instanceof FormData)) headers['Content-Type'] = 'application/json';
+      const response = await fetch(url, { ...options, headers });
+      const text = await response.text();
+      let data;
+      try { data = text ? JSON.parse(text) : {}; } catch { data = text; }
+      if (!response.ok) {
+        throw new Error(typeof data === 'string' ? data : JSON.stringify(data, null, 2));
+      }
+      return data;
+    }
+
+    document.getElementById('registerForm').addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const payload = {
+        username: regUsername.value.trim(),
+        email: regEmail.value.trim(),
+        password: regPassword.value,
+        password2: regPassword2.value,
+        role: regRole.value,
+      };
+      try {
+        const data = await apiFetch('/api/users/register/', {
+          method: 'POST',
+          body: JSON.stringify(payload),
+        });
+        saveTokens(data);
+        setOutput(data);
+      } catch (error) {
+        setOutput({ error: error.message });
+      }
+    });
+
+    document.getElementById('loginForm').addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const payload = {
+        username: loginUsername.value.trim(),
+        password: loginPassword.value,
+      };
+      try {
+        const data = await apiFetch('/api/users/login/', {
+          method: 'POST',
+          body: JSON.stringify(payload),
+        });
+        saveTokens(data);
+        document.getElementById('userRole').textContent = data.user?.role || '-';
+        setOutput(data);
+      } catch (error) {
+        setOutput({ error: error.message });
+      }
+    });
+
+    document.getElementById('loadMeBtn').addEventListener('click', async () => {
+      try {
+        const data = await apiFetch('/api/users/me/', { method: 'GET' });
+        document.getElementById('userRole').textContent = data.role || '-';
+        document.getElementById('profileState').textContent = data.profile_completed ? 'complet' : 'incomplet';
+        setOutput(data);
+      } catch (error) {
+        setOutput({ error: error.message });
+      }
+    });
+
+    document.getElementById('loadDashboardBtn').addEventListener('click', async () => {
+      try {
+        const data = await apiFetch(dashboardTarget.value, { method: 'GET' });
+        setOutput(data);
+      } catch (error) {
+        setOutput({ error: error.message, dashboard: dashboardTarget.value });
+      }
+    });
+
+    document.getElementById('logoutBtn').addEventListener('click', async () => {
+      const refresh = localStorage.getItem(refreshKey);
+      try {
+        if (refresh) {
+          const data = await apiFetch('/api/users/logout/', {
+            method: 'POST',
+            body: JSON.stringify({ refresh }),
+          });
+          setOutput(data);
+        } else {
+          setOutput({ message: 'Aucun refresh token stocké.' });
+        }
+      } catch (error) {
+        setOutput({ error: error.message });
+      } finally {
+        localStorage.removeItem(accessKey);
+        localStorage.removeItem(refreshKey);
+        document.getElementById('userRole').textContent = '-';
+        updateSessionUi();
+      }
+    });
+
+    updateSessionUi();
+  </script>
+</body>
+</html>
